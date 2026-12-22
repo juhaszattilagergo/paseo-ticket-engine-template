@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "required": ["ready", "plan"],
+  "properties": {
+    "ready": { "type": "boolean" },
+    "plan": { "type": "string" }
+  },
+  "additionalProperties": false
+}

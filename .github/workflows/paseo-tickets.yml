@@ -1,0 +1,34 @@
+name: Paseo ticket engine
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: paseo-ticket-${{ github.repository }}-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  develop-ticket:
+    if: github.event.issue.pull_request == null
+    runs-on: [self-hosted, windows, x64, paseo-local]
+    timeout-minutes: 360
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run the Planner → Developer → Tester loop
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PASEO_ALLOWED_USERS: ${{ vars.PASEO_ALLOWED_USERS }}
+          PASEO_LOCAL_MODEL: ollama/qwen3:14b
+        run: ./scripts/Run-PaseoTicket.ps1

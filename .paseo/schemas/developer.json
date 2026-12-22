@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "required": ["committed", "summary"],
+  "properties": {
+    "committed": { "type": "boolean" },
+    "summary": { "type": "string" }
+  },
+  "additionalProperties": false
+}
